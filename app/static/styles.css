@@ -1,0 +1,301 @@
+ * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 20% 30%, #0a0f1c, #03060c);
+            color: #eef5ff;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* 整体布局 */
+        .app-container {
+            display: flex;
+            height: 100vh;
+            backdrop-filter: blur(2px);
+        }
+
+        /* ========= 左侧导航栏 ========= */
+        .sidebar {
+            width: 280px;
+            background: rgba(18, 25, 45, 0.75);
+            backdrop-filter: blur(16px);
+            border-right: 1px solid rgba(72, 187, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            padding: 32px 20px;
+            gap: 28px;
+            box-shadow: 8px 0 32px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        .logo-icon {
+            font-size: 32px;
+            color: #0ff;
+            text-shadow: 0 0 6px #0ff;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.35rem;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #fff, #6ee7ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .nav-btn {
+            background: rgba(20, 30, 55, 0.6);
+            border: 1px solid rgba(0, 255, 255, 0.25);
+            border-radius: 20px;
+            padding: 14px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: left;
+            color: #ccdeff;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            backdrop-filter: blur(4px);
+        }
+
+        .nav-btn i {
+            width: 28px;
+            font-size: 1.3rem;
+            color: #3bc9ff;
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(95deg, #0a2b44, #0a1a2f);
+            border-left: 4px solid #0ff;
+            border-right: 1px solid rgba(0, 255, 255, 0.5);
+            color: white;
+            box-shadow: 0 6px 14px rgba(0, 160, 255, 0.2);
+        }
+
+        .nav-btn:hover:not(.active) {
+            background: rgba(30, 60, 100, 0.7);
+            border-color: #0ff;
+            transform: translateX(5px);
+        }
+
+        /* 右侧主内容区 */
+        .main-panel {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 32px;
+            scrollbar-width: thin;
+            scrollbar-color: #0ff #1e2a3a;
+        }
+
+        .main-panel::-webkit-scrollbar {
+            width: 6px;
+        }
+        .main-panel::-webkit-scrollbar-track {
+            background: #1e2a3a;
+            border-radius: 8px;
+        }
+        .main-panel::-webkit-scrollbar-thumb {
+            background: #0ff;
+            border-radius: 8px;
+        }
+
+        /* 通用卡片样式 */
+        .card {
+            background: rgba(12, 20, 35, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            padding: 20px 24px;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: all 0.2s;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 4px solid #0ff;
+            padding-left: 16px;
+            letter-spacing: -0.2px;
+        }
+
+        .grid-cameras {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));  /* 从 380px 改为 450px */
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+         /* 卡片容器 */
+        .camera-card {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+        }
+
+        .camera-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0, 200, 255, 0.2);
+            border-color: #0ff;
+        }
+
+        /* 视频占位区域 - 正方形 */
+        .video-placeholder {
+            background: #010a14;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background-image: linear-gradient(45deg, #0a1420 0%, #021020 100%);
+            overflow: hidden;
+        }
+
+        .video-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-placeholder i {
+            font-size: 48px;
+            color: #0ff;
+            opacity: 0.7;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* 网格布局：每个卡片最小宽度 450px，自动换行 */
+        .grid-cameras {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 28px;
+            margin-top: 10px;
+        }
+
+        .cam-label {
+            position: absolute;
+            top: 12px;
+            left: 16px;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #b0f0ff;
+        }
+
+        .recognition-text {
+            background: rgba(0, 30, 50, 0.8);
+            padding: 12px 16px;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(0,255,255,0.2);
+            font-family: monospace;
+            letter-spacing: 0.3px;
+        }
+
+        .algorithm-zone {
+            background: rgba(0, 20, 40, 0.7);
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border: 1px dashed #0f88;
+        }
+
+        .fusion-window {
+            margin-top: 30px;
+            background: linear-gradient(145deg, #021a2a, #000b14);
+            border-radius: 28px;
+            padding: 20px;
+            border: 2px solid #0ff;
+            box-shadow: 0 0 18px rgba(0,255,255,0.2);
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .warning-area {
+            background: #1e2a1f;
+            border-radius: 24px;
+            padding: 20px;
+            margin-top: 20px;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .warning-red {
+            background: #3a1a1a;
+            border-left: 8px solid #ff4d4d;
+            color: #ffb3b3;
+        }
+
+        .warning-green {
+            background: #0e2a1a;
+            border-left: 8px solid #2eff7a;
+            color: #b0ffc0;
+        }
+
+        .badge {
+            background: #0ff20c;
+            color: #000;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            margin-top: 40px;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 800px) {
+            .sidebar { width: 240px; }
+            .main-panel { padding: 16px; }
+            .grid-cameras { grid-template-columns: 1fr; }
+        }

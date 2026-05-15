@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>智能融合监控系统 | 可见光/红外/检测面板</title>
+    <!-- Google Font & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+     <!-- 引入外部样式 -->
+    <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+<div class="app-container">
+    <!-- 左侧导航栏 -->
+    <div class="sidebar">
+        <div class="logo-area">
+            <i class="fas fa-microchip logo-icon"></i>
+            <span class="logo-text">Fusion<span style="color:#0ff;">Guard</span></span>
+        </div>
+        <div class="nav-buttons">
+            <div class="nav-btn active" data-panel="visible">
+                <i class="fas fa-video"></i> <span>可见光控制面板</span>
+            </div>
+            <div class="nav-btn" data-panel="infrared">
+                <i class="fas fa-thermal-half"></i> <span>红外控制面板</span>
+            </div>
+            <div class="nav-btn" data-panel="system">
+                <i class="fas fa-chart-line"></i> <span>系统检测面板</span>
+            </div>
+        </div>
+        <div style="margin-top: auto; font-size: 0.7rem; text-align: center; opacity: 0.5;">
+            <i class="fas fa-shield-alt"></i> 军工级实时监控
+        </div>
+    </div>
+
+    <!-- 右侧动态内容容器 -->
+    <div class="main-panel" id="mainContent">
+        <!-- 动态渲染面板 -->
+    </div>
+</div>
+<!-- 引入外部脚本 -->
+<script src="static/script.js"></script>
+</body>
+</html>
